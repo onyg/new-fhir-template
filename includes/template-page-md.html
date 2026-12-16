@@ -1,5 +1,4 @@
-{% assign localPage = page.path | split: "/" | last %}
-{% include fragment-pagebegin.html lang=include.lang %}
+{% assign localPage = page.path | split: "/" | last %}{% include fragment-pagebegin.html lang=include.lang %}
 <style type="text/css">
 h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
 h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
@@ -12,6 +11,20 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <h2>{{site.data.pages[localPage].titlelang[include.lang] | escape_once}}</h2>
   {% assign path = page.path | split: '.html' %}
 
+{% if localPage == 'index.html' %}
+{% include fragment-igTable.html lang=include.lang %}
+{% endif %}
+{% include fragment-pageTable.html lang=include.lang %}
+{% if site.data.languages.defLang != include.lang %}
+<p style="border:var(--translation-box-border);background-color:var(--translation-background-color);padding: 5px 5px 5px 5px;">
+{% if site.data.pages[localPage].translated[include.lang] %}
+{{site.data.stringsBase[include.lang]['TRANS_HLP'] | escape_once | markdownify}}
+{% else %}
+{{site.data.stringsBase[include.lang]['NO_TRANS'] | escape_once | markdownify}}
+{% endif %}
+</p>
+{% endif %}
+
 {% capture toc-content %} <!-- white space is critical inside of capture -->
 <div class="markdown-toc" markdown="1">
 Seiteninhalt:
@@ -22,24 +35,10 @@ Seiteninhalt:
 {% include {{path}}.md %}
 {% endcapture %}
 
-{% if localPage == 'index.html' %}
-{% include fragment-igTable.html lang=include.lang %}
-{% endif %}
-{% include fragment-pageTable.html lang=include.lang %}
-
 {% capture no-toc-content %} <!-- white space is critical inside of capture -->
 <div>
 <!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
 </div>
-{% if site.data.languages.defLang != include.lang %}
-<p style="border:var(--translation-box-border);background-color:var(--translation-background-color);padding: 5px 5px 5px 5px;">
-{% if site.data.pages[localPage].translated[include.lang] %}
-{{site.data.stringsBase[include.lang]['TRANS_HLP']}}
-{% else %}
-{{site.data.stringsBase[include.lang]['NO_TRANS']}}
-{% endif %}
-</p>
-{% endif %}
 {% include {{path}}.md %}
 {% endcapture %}
 
@@ -47,9 +46,9 @@ Seiteninhalt:
 {% assign h3headers = "### " %}
 
 {% if teststring contains h3headers %}
-    {{ toc-content | markdownify }}
+    {% comment %}Unescaped on purpose: page content, rendered as the page itself{% endcomment %}{{ toc-content | markdownify }}
 {% else %}
-    {{ no-toc-content | markdownify }}
+    {% comment %}Unescaped on purpose: page content, rendered as the page itself{% endcomment %}{{ no-toc-content | markdownify }}
 {% endif %}
 
 </div>

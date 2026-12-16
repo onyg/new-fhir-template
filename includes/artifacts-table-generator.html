@@ -24,20 +24,7 @@
         {% endif %}
         {% if allowed == true %}
          <tr>
-            <td style="column-width:30%">
-                <a href="{{ resource[1].path | default "-" }}" title="{{ resource[0] }}">
-                {% if resource[1].title %}
-                    {{ resource[1].title }}
-                {% else %}
-                    {{ resource[1].name | default: "-" }}
-                {% endif %}
-                </a>
-            </td>
-            {% if with_desc %}
-            <td>
-                <p>{{ resource[1].description | default: "-" }}</p>
-            </td>
-            {% endif %}
+            {% include artifact-table-cells.html entry=resource lang=include.lang with_desc=with_desc %}
          </tr>
          {% endif %}
     {% endfor %}

@@ -1,0 +1,30 @@
+{% assign artifact = include.entry[1] %}
+{% assign artifact_path = artifact.path | default: '' %}
+{% assign encoded_path = artifact_path | url_encode | remove: "~" %}
+{% assign first_char = artifact_path | slice: 0 | downcase %}
+{% assign suffix = artifact_path | slice: -5, 5 %}
+{% assign short_suffix = artifact_path | slice: -4, 4 %}
+{% assign linked = false %}
+{% if artifact_path == encoded_path and 'abcdefghijklmnopqrstuvwxyz0123456789' contains first_char and artifact_path contains '.' %}
+  {% if suffix == '.html' or short_suffix == '.htm' %}
+    {% assign linked = true %}
+  {% endif %}
+{% endif %}
+<td style="column-width:30%">
+  {% if linked %}<a href="{{ artifact_path | escape }}" title="{{ include.entry[0] | escape }}">{% endif %}
+  {{ artifact.title | default: artifact.name | default: '-' | escape_once }}
+  {% if linked %}</a>{% endif %}
+</td>
+{% unless include.with_desc == false %}
+  {% assign ref = include.entry[0] %}
+  {% assign lang = include.lang | default: page.lang | default: site.data.languages.defLang %}
+  {% assign ig_html = site.data.fhir.ig.artifactDescriptionsHtml.resources[ref] %}
+  {% assign description_html = artifact.descriptionHtmllang[lang] | default: artifact.descriptionHtml | default: ig_html[lang] | default: ig_html.src %}
+  <td>
+    {% if description_html %}
+      {{ description_html }}
+    {% else %}
+      <p>{{ artifact.description | default: '-' | escape_once }}</p>
+    {% endif %}
+  </td>
+{% endunless %}

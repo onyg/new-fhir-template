@@ -18,16 +18,22 @@
   <xsl:param name="columns" select="3"/>
   <xsl:param name="version"/>
   <xsl:param name="globals"/>
+  <xsl:param name="termparams"/>
   <xsl:template match="f:ImplementationGuide">
     <!-- Include a note in the output with breadcrumbs back to this script -->
     <xsl:comment>Based on scripts/createArtifactSummary.xslt from fhir2.base.template (HL7 ig-template-base), overridden in the gematik template to render headings for author-defined groupings. See the source file header for details.</xsl:comment>
     <xsl:text>{% assign lang = page.path | split: "/" | first %}</xsl:text>
-    <div class="markdown-toc">
+    <div class="markdown-toc" data-fhir="generated">
       <p>{{site.data.stringsBase[lang]['Contents']}}:</p>
       <ul>
         <xsl:if test="$globals='Y'">
           <li>
             <a href="#globals">{{site.data.stringsBase[lang]['Globals']}}</a>
+          </li>
+        </xsl:if>
+        <xsl:if test="$termparams='Y'">
+          <li>
+            <a href="#termparams">{{site.data.stringsBase[lang]['TermParameters']}}</a>
           </li>
         </xsl:if>
         <xsl:for-each select="f:definition/f:grouping">
@@ -42,7 +48,7 @@
         </xsl:for-each>
       </ul>
     </div>
-    <div>
+    <div data-fhir="generated">
       <p>{{site.data.stringsBase[lang]['ArtifactsIntro']}}</p>
       <xsl:if test="$globals='Y'">
         <a name="globals">
@@ -51,6 +57,14 @@
         <h3>{{site.data.stringsBase[lang]['GlobalProfiles']}}</h3>
         {% assign globals = "globals-table-" | append: lang | append: ".xhtml" %}
         {% include {{globals}} %}
+      </xsl:if>
+      <xsl:if test="$termparams='Y'">
+        <a name="termparams">
+          <xsl:value-of select="' '"/>
+        </a>
+        <h3>{{site.data.stringsBase[lang]['TermParameters']}}</h3>
+        {% assign termparams = "expansion-params-" | append: lang | append: ".xhtml" %}
+        {% include {{termparams}} %}
       </xsl:if>
       <xsl:for-each select="f:definition/f:grouping">
         <xsl:variable name="relevantResources">

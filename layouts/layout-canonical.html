@@ -2,7 +2,7 @@
 ---
 {% assign localPage = page.path | split: "/" | last %}
 {% include fragment-modelType.html type='{{[type]}}' id='{{[id]}}' lang="{{[lang]}}" %}
-{% include fragment-pagebegin.html lang='{{[lang]}}' lang="{{[lang]}}" %}
+{% include fragment-pagebegin.html lang="{{[lang]}}" %}
 <!-- layouts\layout-canonical -->
 <div class="col-12">
   {% comment %}<!--ReleaseHeader--><p id="publish-box">Publish Box goes here</p><!--EndReleaseHeader-->{% endcomment %}
@@ -10,22 +10,22 @@
   <a name="root"> </a>
 
 {% assign respath = site.data.resources[resource_].path %}
-  <h2 id="root">{{modelType}}: {{site.data.pages[respath].titlelang['{{[lang]}}'] | escape_once}}
-{% if site.data.resources[resource_].experimental == true %}({{site.data.stringsBase['{{[lang]}}']['Experimental']}}){% endif %}
+  <h2 id="root">{{modelType | escape_once}}: {{site.data.pages[respath].titlelang['{{[lang]}}'] | escape_once}}
+{% if site.data.resources[resource_].experimental == true %}({{site.data.stringsBase['{{[lang]}}']['Experimental'] | escape_once}}){% endif %}
   </h2>
 
 {% include fragment-resourceTable.html lang="{{[lang]}}" %}
 
 {% unless '{{[type]}}' == 'SearchParameter' %}
 {%if site.data.resources[resource_].description %}
-<p>
-{{site.data.resources[resource_].descriptionlang['{{[lang]}}']|markdownify}}
-</p>
+<div data-fhir="generated">
+{% comment %}Unescaped on purpose: FHIR markdown, which may not contain HTML; the publisher checks it{% endcomment %}{{site.data.resources[resource_].descriptionlang['{{[lang]}}']|markdownify}}
+</div>
 {% endif %}
 {%if site.data.resources[resource_].purpose %}
-<p>
-{{site.data.resources[resource_].purposelang['{{[lang]}}']|markdownify}}
-</p>
+<div data-fhir="generated">
+{% comment %}Unescaped on purpose: FHIR markdown, which may not contain HTML; the publisher checks it{% endcomment %}{{site.data.resources[resource_].purposelang['{{[lang]}}']|markdownify}}
+</div>
 {% endif %}
 {% endunless %}
   <!-- insert intro if present -->
@@ -38,7 +38,7 @@
   {% if '{{[type]}}' == 'CapabilityStatement' %}
   {% comment %}
   <p>
-      <a href="../{{[id]}}.openapi.json" no-download="true">{{site.data.stringsBase['{{[lang]}}']['Swagger']}}</a> | <a href="../{{[id]}}.openapi.json" download>{{site.data.stringsBase['{{[lang]}}']['Download']}}</a>
+      <a href="../{{[id]}}.openapi.json" no-download="true">{{site.data.stringsBase['{{[lang]}}']['Swagger'] | escape_once}}</a> | <a href="../{{[id]}}.openapi.json" download>{{site.data.stringsBase['{{[lang]}}']['Download'] | escape_once}}</a>
   </p>
   {% endcomment %}
   {% endif %}
