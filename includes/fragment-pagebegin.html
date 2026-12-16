@@ -29,6 +29,7 @@
     {% include fragment-css.html lang=include.lang %}
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
     <script type="text/javascript" src="{{site.data.info.assets}}assets/js/direction-management.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -45,7 +46,6 @@
     <link rel="shortcut icon" href="{{site.data.info.assets}}assets/ico/favicon.png"/>
   </head>
   <body class="ig-template-modern">
-    <script src="{{site.data.info.assets}}assets/js/page-load.js"></script>
     <a class="ig-skip-link" href="#segment-content">{% if baselang == 'de' %}Zum Inhalt springen{% else %}Skip to content{% endif %}</a>
 {% assign label = {{site.data.pages[localPage].label}} | split: '.0' %}
 	  <script src="{{site.data.info.assets}}assets/js/prism.js"></script>
