@@ -44,7 +44,8 @@
     <link rel="fhir-logo" href="{{site.data.info.assets}}assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="{{site.data.info.assets}}assets/ico/favicon.png"/>
   </head>
-  <body class="ig-template-modern" onload="document.body.style.opacity='1'">
+  <body class="ig-template-modern">
+    <script src="{{site.data.info.assets}}assets/js/page-load.js"></script>
     <a class="ig-skip-link" href="#segment-content">{% if baselang == 'de' %}Zum Inhalt springen{% else %}Skip to content{% endif %}</a>
 {% assign label = {{site.data.pages[localPage].label}} | split: '.0' %}
 	  <script src="{{site.data.info.assets}}assets/js/prism.js"></script>
